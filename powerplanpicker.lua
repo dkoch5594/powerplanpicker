@@ -25,9 +25,11 @@ function GetActiveScheme()
         if guid == nil
         then
             guid = 'Did not find GUID in result: '..result
+            print('Error: ' .. guid)
         end
     else
         guid = 'Did not get io.popen handle'
+        print('Error: ' .. guid)
     end
     return guid
 end
@@ -46,4 +48,8 @@ end
 
 function SetPowerSaver()
     return SetActive(PP_power_saver)
+end
+
+function Update()
+    return GetActiveScheme()
 end
