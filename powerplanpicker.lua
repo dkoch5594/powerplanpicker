@@ -7,6 +7,8 @@ description: for use with powerplanpicker rainmeter skin:
   uses powercfg native windows utility
 ]]--
 
+-- TODO: figure out how to tell when battery saver is on
+
 -- default power plan GUIDs
 -- see powercfg /aliases
 PP_high_performance = "8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c" -- SCHEME_MIN
@@ -14,7 +16,20 @@ PP_balanced = "381b4222-f694-41f0-9685-ff5bb260df2e" -- SCHEME_BALANCED
 PP_power_saver = "a1841308-3541-4fab-bc81-f71556f20b4a" -- SCHEME_MAX
 
 function GetActiveScheme()
-    return os.execute('powercfg /getactivescheme')
+    local guid = nil
+    local handle = io.popen('powercfg /getactivescheme')
+    if handle ~= nil
+    then
+        local result = handle:read("*all")
+        guid = string.match(result, "Power Scheme GUID: (%g+)")
+        if guid == nil
+        then
+            guid = 'Did not find GUID in result: '..result
+        end
+    else
+        guid = 'Did not get io.popen handle'
+    end
+    return guid
 end
 
 function SetActive(scheme_guid)
@@ -32,4 +47,3 @@ end
 function SetPowerSaver()
     return SetActive(PP_power_saver)
 end
-
