@@ -30,7 +30,7 @@ Download this repository as an archive (.zip, .7z, etc.) and install it manually
 ## Features
 - [x] Shows which of the default plans is active
 - [x] Allows you to switch plans by clicking UI elements
-- [] Supports custom power plans
-- [] Indicates when Energy Saver[^1] is on
+- [ ] Supports custom power plans
+- [ ] Indicates when Energy Saver[^1] is on
 
 [^1]: Note that *Power Saver* is a low performance power plan and *Energy Saver* is the Windows emergency low battery mode.
